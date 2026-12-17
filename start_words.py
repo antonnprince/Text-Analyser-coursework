@@ -82,12 +82,13 @@ too very s t can will just don should now
 """.split())
 
 
+
 ABBREVIATIONS = [
-       "Mr.", "Mrs.", "Ms.", "Miss.", "Dr.", "Prof.", "Rev.",
+    "Mr.", "Mrs.", "Ms.", "Miss.", "Dr.", "Prof.", "Rev.",
     "Hon.", "Sr.", "Jr.", "Esq.", "Capt.", "Cap.", "Col.",
     "Gen.", "Lt.", "Lieut.", "Sgt.", "Maj.", "Adm.",
-    "Cmdr.", "Fr.", "Br.", "Sr.", "St.", "Messrs.",
-    "Mmes.", "Mstr.",
+    "Cmdr.", "Fr.", "Br.", "St.", "Messrs.", "Mmes.",
+
     "etc.", "e.g.", "i.e.", "vs.", "viz.", "cf.", "et al.",
     "approx.", "dept.", "misc.", "no.", "nos.", "fig.",
     "figs.", "vol.", "vols.", "pp.", "p.", "ch.", "chs.",
@@ -95,16 +96,45 @@ ABBREVIATIONS = [
     "op. cit.", "loc. cit.", "inc.", "est.", "assn.",
     "co.", "corp.", "ltd.", "plc.", "bros.", "div.",
     "ext.", "ref.", "refs.", "resp.", "temp.", "max.",
-    "min.", "avg.", "misc.", "subj.", "obj.", "Ph.D.", "PhD.", "M.D.", "D.Phil.", "D.Sc.",
+    "min.", "avg.", "subj.", "obj.",
+
+    "Ph.D.", "PhD.", "M.D.", "D.Phil.", "D.Sc.",
     "M.Sc.", "M.S.", "B.Sc.", "B.S.", "B.A.",
     "M.A.", "B.Tech.", "M.Tech.", "B.E.", "M.E.",
     "B.Com.", "M.Com.", "B.Ed.", "M.Ed.",
     "MBA.", "M.B.A.", "LL.B.", "LL.M.",
     "B.Arch.", "M.Arch.",
+
     "U.S.", "U.S.A.", "U.K.", "U.A.E.", "U.N.",
     "E.U.", "U.S.S.R.", "D.C.", "N.Y.", "L.A.",
-    "N.J.", "P.R.C.", "G.B.", "N.I.", "R.O.C."
+    "N.J.", "P.R.C.", "G.B.", "N.I.", "R.O.C.",
+
+    "a.m.", "p.m.", "A.M.", "P.M.",
+    "Jan.", "Feb.", "Mar.", "Apr.", "Jun.",
+    "Jul.", "Aug.", "Sep.", "Sept.", "Oct.",
+    "Nov.", "Dec.", "Mon.", "Tue.", "Tues.",
+    "Wed.", "Thu.", "Thur.", "Thurs.", "Fri.",
+    "Sat.", "Sun.",
+
+    "sec.", "min.", "hr.", "hrs.", "ft.", "in.",
+    "yd.", "mi.", "lb.", "lbs.", "oz.", "gal.",
+    "pt.", "qt.", "cm.", "mm.", "km.", "sq.",
+    "cu.", "wt.", "freq.", "eq.",
+
+    "Inc.", "Ltd.", "LLC.", "Corp.", "Co.",
+    "PLC.", "LLP.", "Pty.", "AG.", "GmbH.",
+    "Acct.", "A/C.", "Inv.", "Amt.", "Bal.",
+    "Dr.", "Cr.", "Attn.", "Re.", "Encl.",
+    "Enc.", "CC.", "BCC.", "P.O.", "Reg.",
+    "Sec.", "Art.", "Cl.", "Para.", "Subsec.",
+
+    "Ave.", "Blvd.", "Rd.", "Ln.", "Ct.",
+    "Pl.", "Apt.", "Ste.", "Bldg.", "Mt.", "Ft."
 ]
+
+# Remove duplicates while preserving order
+ABBREVIATIONS = list(dict.fromkeys(ABBREVIATIONS))
+
 # addeed so that nltk does not split sentence at those abbreviations
 
 
