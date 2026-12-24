@@ -1,0 +1,6 @@
+Dr.Smith is a data engineer.
+Mr.John works with Python and Spark.
+The development of artificial intelligence is interesting.
+Python is powerful.
+e.g. machine learning is useful.
+I like programming.
