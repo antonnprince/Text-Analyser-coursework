@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Text analysis</h1>
+<form method="post" action="{{ url_for('create_batch') }}" enctype="multipart/form-data">
+  <fieldset>
+    <legend>1. Choose analyses</legend>
+    {% for a in analyses %}
+      <label><input type="checkbox" name="analyses" value="{{ a }}" checked> {{ a }}</label><br>
+    {% endfor %}
+  </fieldset>
+  <fieldset>
+    <legend>2. Choose files</legend>
+    <label><input type="radio" name="mode" value="upload" checked> Upload files</label>
+    <input type="file" name="files" multiple accept=".txt,text/plain"><br><br>
+    <label><input type="radio" name="mode" value="bucket"> Files already in Cloud Storage, prefix:</label>
+    <input type="text" name="prefix" placeholder="batch1/">
+  </fieldset>
+  <button type="submit">Run analysis</button>
+</form>
+{% endblock %}

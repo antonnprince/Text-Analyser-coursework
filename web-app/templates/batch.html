@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Batch {{ batch_id[:8] }}</h1>
+<progress id="bar" max="1" value="0"></progress>
+<span id="label">Starting…</span>
+<table>
+  <thead><tr><th>File</th><th>Status</th><th>Results</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<p><a href="{{ url_for('index') }}">New batch</a></p>
+
+<script>
+const api = "/api/batches/{{ batch_id }}";
+const bar = document.getElementById("bar");
+const label = document.getElementById("label");
+const rows = document.getElementById("rows");
+
+const esc = s => String(s).replace(/[&<>"']/g,
+  c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function summary(name, d) {
+  if (name === "sentence-length")
+    return `${d.sentence_count} sentences, mean ${d.mean.toFixed(1)}, median ${d.median}, SD ${d.standard_deviation.toFixed(1)}`;
+  if (name === "word-frequency")
+    return d.top_words.slice(0, 5).map(w => `${w.word} (${w.count})`).join(", ");
+  if (name === "sentence-start-words")
+    return d.top_start_words.slice(0, 5).map(w => `${w.word} (${w.count})`).join(", ");
+  return JSON.stringify(d);
+}
+
+function render(data) {
+  rows.innerHTML = data.files.map(f => {
+    const status = Object.entries(f.status).map(([a, s]) => `${esc(a)}: ${esc(s)}`).join("<br>");
+    const results = Object.entries(f.results || {})
+      .map(([a, r]) => `<b>${esc(a)}</b>: ${esc(summary(a, r.data))}`).join("<br>");
+    return `<tr><td>${esc(f.filename)}</td><td>${status}</td><td>${results}</td></tr>`;
+  }).join("");
+}
+
+async function poll() {
+  const res = await fetch(api);
+  if (!res.ok) { label.textContent = "Could not load batch status."; return; }
+  const data = await res.json();
+  const p = data.progress;
+  bar.max = p.total || 1;
+  bar.value = p.done + p.failed;
+  label.textContent = `${p.done + p.failed}/${p.total} tasks finished (${p.failed} failed)`;
+
+  if (data.overall === "done") {
+    render(await (await fetch(api + "?results=true")).json());  // fetch results once
+    return;
+  }
+  render(data);
+  setTimeout(poll, 2000);
+}
+poll();
+</script>
+{% endblock %}
