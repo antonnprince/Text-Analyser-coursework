@@ -21,10 +21,11 @@ const esc = s => String(s).replace(/[&<>"']/g,
 function summary(name, d) {
   if (name === "sentence-length")
     return `${d.sentence_count} sentences, mean ${d.mean.toFixed(1)}, median ${d.median}, SD ${d.standard_deviation.toFixed(1)}`;
-  if (name === "word-frequency")
-    return d.top_words.slice(0, 5).map(w => `${w.word} (${w.count})`).join(", ");
-  if (name === "sentence-start-words")
-    return d.top_start_words.slice(0, 5).map(w => `${w.word} (${w.count})`).join(", ");
+
+  const list = d.top_words || d.top_start_words;
+  if (list)
+    return `${list.length} words: ` + list.map((w, i) => `${i + 1}. ${w.word} (${w.count})`).join(", ");
+
   return JSON.stringify(d);
 }
 
